@@ -1,0 +1,123 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatDate, LOCALE_LABELS, UI, type Locale } from '../../lib/i18n';
+import {
+  getPublishedPosts,
+  getTranslations,
+  postLocale,
+  postSlug,
+  postUrl,
+  readingTimeMinutes,
+} from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({
+    params: { locale: postLocale(post), slug: postSlug(post) },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const locale = postLocale(post) as Locale;
+const t = UI[locale];
+const { Content } = await render(post);
+
+const translations = await getTranslations(post);
+const alternates = translations.map((p) => ({
+  locale: postLocale(p),
+  path: postUrl(p),
+}));
+const otherLanguages = translations.filter((p) => p.id !== post.id);
+
+const site = Astro.site!.href.replace(/\/$/, '');
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  inLanguage: locale,
+  datePublished: post.data.pubDate.toISOString(),
+  ...(post.data.updatedDate && {
+    dateModified: post.data.updatedDate.toISOString(),
+  }),
+  author: { '@type': 'Organization', name: post.data.author },
+  publisher: { '@type': 'Organization', name: 'Sigvi', url: 'https://sigvi.com' },
+  mainEntityOfPage: `${site}${postUrl(post)}`,
+  ...(post.data.cover && { image: `${site}${post.data.cover}` }),
+};
+---
+
+<Base
+  locale={locale}
+  title={`${post.data.title} — Sigvi`}
+  description={post.data.description}
+  path={postUrl(post)}
+  alternates={alternates}
+  ogType="article"
+  ogImage={post.data.cover}
+  publishedTime={post.data.pubDate}
+  modifiedTime={post.data.updatedDate}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <article class="wrap measure">
+    <header class="article-header">
+      {
+        post.data.tags.length > 0 && (
+          <p class="kicker">{post.data.tags.join(' · ')}</p>
+        )
+      }
+      <h1>{post.data.title}</h1>
+      <div class="meta">
+        <time datetime={post.data.pubDate.toISOString()}>
+          {t.publishedOn} {formatDate(post.data.pubDate, locale)}
+        </time>
+        {
+          post.data.updatedDate && (
+            <time datetime={post.data.updatedDate.toISOString()}>
+              {t.updatedOn} {formatDate(post.data.updatedDate, locale)}
+            </time>
+          )
+        }
+        <span>{readingTimeMinutes(post.body)} {t.minuteRead}</span>
+      </div>
+      {
+        otherLanguages.length > 0 && (
+          <p class="translations-note">
+            {t.alsoAvailable}{' '}
+            {otherLanguages.map((p, i) => (
+              <>
+                <a href={postUrl(p)} lang={postLocale(p)}>
+                  {LOCALE_LABELS[postLocale(p)]}
+                </a>
+                {i < otherLanguages.length - 1 && ', '}
+              </>
+            ))}
+          </p>
+        )
+      }
+      {
+        post.data.cover && (
+          <p>
+            <img
+              src={post.data.cover}
+              alt={post.data.coverAlt ?? ''}
+              loading="eager"
+            />
+          </p>
+        )
+      }
+    </header>
+
+    <div class="article-body">
+      <Content />
+      <p>
+        <a class="back-link" href={`${import.meta.env.BASE_URL}${locale}/`}>
+          ← {t.backToBlog}
+        </a>
+      </p>
+    </div>
+  </article>
+</Base>

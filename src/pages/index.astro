@@ -1,0 +1,22 @@
+---
+import { DEFAULT_LOCALE } from '../lib/i18n';
+
+// /blog/ → /blog/lt/ — a static meta-refresh page so the build stays fully
+// static. The Cloudflare Worker upgrades this to a real 301 at the edge
+// (see workers/blog-proxy.js), which is what search engines will see.
+const target = `${import.meta.env.BASE_URL}${DEFAULT_LOCALE}/`;
+---
+
+<!doctype html>
+<html lang="lt">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <link rel="canonical" href={`https://sigvi.com${target}`} />
+    <meta name="robots" content="noindex" />
+    <title>Sigvi Blog</title>
+  </head>
+  <body>
+    <a href={target}>Sigvi Blog</a>
+  </body>
+</html>

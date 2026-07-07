@@ -1,0 +1,322 @@
+/* Sigvi blog — brand tokens */
+:root {
+  --coral: #ff6e4e;
+  --coral-dark: #e5522f;
+  --ink: #1a1d21;
+  --ink-soft: #4b5158;
+  --ink-faint: #8a9099;
+  --paper: #ffffff;
+  --paper-warm: #faf8f6;
+  --line: #e8e5e1;
+
+  --font-display: 'Poppins', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  --measure: 44rem;
+  --wide: 68rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: var(--coral-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--coral);
+}
+
+:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.wrap {
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.measure {
+  max-width: var(--measure);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Header */
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--ink);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.brand .brand-blog {
+  color: var(--coral);
+  font-weight: 500;
+}
+
+/* Locale switcher — the one deliberately branded element */
+.locale-switcher {
+  display: inline-flex;
+  gap: 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.2rem;
+}
+
+.locale-switcher a {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: var(--ink-soft);
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+}
+
+.locale-switcher a[aria-current='true'] {
+  background: var(--coral);
+  color: #fff;
+}
+
+.locale-switcher a:not([aria-current='true']):hover {
+  background: var(--paper-warm);
+  color: var(--ink);
+}
+
+/* Listing */
+.blog-hero {
+  padding: 3.5rem 0 2.5rem;
+}
+
+.blog-hero h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin: 0 0 0.75rem;
+}
+
+.blog-hero p {
+  color: var(--ink-soft);
+  max-width: 38rem;
+  margin: 0;
+}
+
+.post-list {
+  list-style: none;
+  margin: 0 0 4rem;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+
+.post-card {
+  border-top: 1px solid var(--line);
+  padding: 1.75rem 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.35rem;
+}
+
+.post-card .meta {
+  font-size: 0.85rem;
+  color: var(--ink-faint);
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.post-card h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.post-card h2 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.post-card h2 a:hover {
+  color: var(--coral-dark);
+}
+
+.post-card p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.tag {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--coral-dark);
+  background: #fff1ec;
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  margin-right: 0.35rem;
+}
+
+/* Article */
+.article-header {
+  padding: 3.5rem 0 1.5rem;
+}
+
+.article-header .kicker {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--coral-dark);
+  margin: 0 0 0.75rem;
+}
+
+.article-header h1 {
+  font-size: clamp(1.85rem, 4.5vw, 2.75rem);
+  margin: 0 0 1rem;
+}
+
+.article-header .meta {
+  color: var(--ink-faint);
+  font-size: 0.9rem;
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.translations-note {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  background: var(--paper-warm);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  margin: 1.5rem 0 0;
+}
+
+.article-body {
+  padding-bottom: 4rem;
+}
+
+.article-body h2 {
+  font-size: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.article-body h3 {
+  font-size: 1.2rem;
+  margin-top: 2rem;
+}
+
+.article-body blockquote {
+  margin: 1.5rem 0;
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  border-left: 3px solid var(--coral);
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.article-body code {
+  background: var(--paper-warm);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+  font-size: 0.9em;
+}
+
+.back-link {
+  display: inline-block;
+  margin: 0 0 2rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 2rem 0 3rem;
+  color: var(--ink-faint);
+  font-size: 0.9rem;
+}
+
+.site-footer .wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.site-footer a {
+  color: var(--ink-soft);
+}

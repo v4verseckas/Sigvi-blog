@@ -1,0 +1,32 @@
+---
+import { formatDate, UI, type Locale } from '../lib/i18n';
+import { postUrl, readingTimeMinutes, type Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+  locale: Locale;
+}
+
+const { post, locale } = Astro.props;
+const t = UI[locale];
+---
+
+<li class="post-card">
+  <div class="meta">
+    <time datetime={post.data.pubDate.toISOString()}>
+      {formatDate(post.data.pubDate, locale)}
+    </time>
+    <span>{readingTimeMinutes(post.body)} {t.minuteRead}</span>
+  </div>
+  <h2><a href={postUrl(post)}>{post.data.title}</a></h2>
+  <p>{post.data.description}</p>
+  {
+    post.data.tags.length > 0 && (
+      <div>
+        {post.data.tags.map((tag) => (
+          <span class="tag">{tag}</span>
+        ))}
+      </div>
+    )
+  }
+</li>

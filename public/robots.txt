@@ -1,0 +1,9 @@
+# Served at sigvi.com/blog/robots.txt via the proxy — note that the
+# authoritative robots.txt for crawlers is the one at sigvi.com/robots.txt
+# (served by Django/Cloudflare). Make sure THAT file does not disallow /blog
+# and add this line to it:
+#
+#   Sitemap: https://sigvi.com/blog/sitemap-index.xml
+
+User-agent: *
+Allow: /

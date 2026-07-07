@@ -1,0 +1,44 @@
+---
+import { LOCALES, LOCALE_LABELS, type Locale } from '../lib/i18n';
+
+interface Alternate {
+  locale: Locale;
+  path: string;
+}
+
+interface Props {
+  locale: Locale;
+  alternates: Alternate[];
+}
+
+const { locale, alternates } = Astro.props;
+const base = import.meta.env.BASE_URL; // "/blog/"
+
+// Switcher links to the translated version of the CURRENT page when one
+// exists, otherwise to that locale's blog index.
+function hrefFor(target: Locale): string {
+  return alternates.find((a) => a.locale === target)?.path ?? `${base}${target}/`;
+}
+---
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href={`${base}${locale}/`}>
+      Sigvi<span class="brand-blog">Blog</span>
+    </a>
+    <nav class="locale-switcher" aria-label="Language">
+      {
+        LOCALES.map((l) => (
+          <a
+            href={hrefFor(l)}
+            aria-current={l === locale ? 'true' : undefined}
+            lang={l}
+            title={LOCALE_LABELS[l]}
+          >
+            {l}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
